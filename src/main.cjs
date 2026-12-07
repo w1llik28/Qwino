@@ -347,7 +347,7 @@ function registerIpc() {
 function createWindow() {
   sidebarOpen = false;
   nativeTheme.themeSource=['dark','light'].includes(preferences.theme)?preferences.theme:'system';
-  win = new BrowserWindow({ width: 1300, height: 840, minWidth: 760, minHeight: 540, backgroundColor: nativeTheme.shouldUseDarkColors?'#20272c':'#f3f5f6', icon:path.join(__dirname,'assets','jarvis-icon.ico'), title: 'Qwino', autoHideMenuBar:true, show: false, webPreferences: { preload: path.join(__dirname, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true } });
+  win = new BrowserWindow({ width: 1300, height: 840, minWidth: 760, minHeight: 540, backgroundColor: nativeTheme.shouldUseDarkColors?'#20272c':'#f3f5f6', icon:path.join(__dirname,'assets',process.platform==='win32'?'jarvis-icon.ico':'jarvis-icon-256.png'), title: 'Qwino', autoHideMenuBar:true, show: false, webPreferences: { preload: path.join(__dirname, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true } });
   win.loadFile(path.join(__dirname, 'index.html'));
   win.once('ready-to-show', () => {
     win.show();

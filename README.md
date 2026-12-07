@@ -59,4 +59,4 @@ This creates x64 AppImage and Debian packages in `release/`. For Debian/Ubuntu, 
 - `build/icon.ico`, `build/icon.png`, `build/installer.nsh` — Windows/Linux package icons and Windows per-user browser registration.
 - `build-linux.sh` — Linux AppImage and Debian package build entry point.
 
-`archives/Qwino-1.2.0-source.zip` contains this buildable source snapshot. `release/Qwino-1.1.0-source.zip` preserves the previous 1.1 source snapshot.
+The repository's `qwino-1.2-source` branch is the complete buildable source snapshot. Generated installers and `node_modules` are intentionally excluded; `npm ci` restores pinned dependencies from `package-lock.json`.
