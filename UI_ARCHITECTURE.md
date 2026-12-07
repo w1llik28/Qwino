@@ -1,4 +1,4 @@
-# Jarvis Browser — interface layout
+# Qwino — interface layout
 
 The interface keeps the 1.0 browser chrome and refines spacing within its right-hand assistant drawer. The drawer uses a bounded width, its own scrollable content area and a compact horizontal section bar, so resizing the window does not stretch chat messages or squeeze download controls. Transitions respect the operating system's reduced-motion preference.
 

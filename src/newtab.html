@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nová karta — Qwino</title>
+  <link rel="stylesheet" href="./newtab.css">
+</head>
+<body>
+  <main class="newtab">
+    <img class="mark" src="./assets/jarvis-icon-256.png" alt="Qwino">
+    <h1>Qwino</h1>
+    <p>Co dnes prozkoumáme?</p>
+    <form id="search"><span aria-hidden="true">⌕</span><input id="query" autofocus autocomplete="off" placeholder="Hledat na webu nebo zadat adresu"><button aria-label="Hledat">↵</button></form>
+    <div class="links"><button data-url="https://duckduckgo.com/">DuckDuckGo</button><button data-url="https://github.com/w1llik28/Qwino">Qwino na GitHubu</button><button id="ask">Zeptat se Qwinoe</button></div>
+  </main>
+  <script src="./newtab.js"></script>
+</body>
+</html>

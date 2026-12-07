@@ -170,6 +170,37 @@ body.theme-dark .list-row:hover{background:color-mix(in srgb,var(--accent) 8%,va
 @media(max-width:760px){.sidebar{width:min(100vw,410px)}.sidebar-head{padding-inline:14px}.chat-scroll{padding-inline:12px}.list-panel{padding:10px}}
 @media(prefers-reduced-motion:reduce){.download-progress.is-indeterminate span{animation:none!important;transform:none!important}}
 
+/* Jarvis 1.2 identity: lavender aperture mark and Windows accent-aware controls. */
+:root{--windows-accent:#6957c8;--accent:var(--windows-accent);--accent-2:color-mix(in srgb,var(--windows-accent) 72%,white);--accent-soft:color-mix(in srgb,var(--windows-accent) 13%,transparent)}
+body.theme-dark{--accent:var(--windows-accent);--accent-2:color-mix(in srgb,var(--windows-accent) 72%,white);--accent-soft:color-mix(in srgb,var(--windows-accent) 20%,transparent)}
+.nav-row{gap:7px}
+.jarvis-toggle{width:35px;height:35px;display:grid;place-items:center;flex:none;border:1px solid transparent;border-radius:11px;background:transparent;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.jarvis-toggle img{width:25px;height:25px;object-fit:contain;transition:transform .18s ease}
+.jarvis-toggle:hover{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 18%,transparent);transform:translateY(-1px)}
+.jarvis-toggle:hover img{transform:scale(1.05)}
+.jarvis-toggle.active{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 24%,var(--line))}
+.jarvis-toggle.working img{animation:apertureWork 1.25s ease-in-out infinite}
+@keyframes apertureWork{50%{transform:rotate(12deg) scale(.92)}}
+.download-indicator{position:relative;min-width:36px;width:36px;height:34px;padding:0;justify-content:center;overflow:hidden;transition:opacity .2s,transform .2s,background .15s}
+.download-ring{position:absolute;inset:8px;width:18px;height:18px;animation:downloadPulse 1.5s ease-in-out infinite}
+.download-ring::after{background:var(--surface)}
+.download-symbol{position:relative;z-index:1;font-size:12px;line-height:1;font-weight:700;color:var(--accent);opacity:0}
+#download-indicator-label{position:absolute;z-index:2;inset:0;display:grid;place-items:center;font-size:9px;font-weight:750;color:var(--ink)}
+.download-indicator[data-state="complete"] #download-indicator-label{color:#2c9b65;font-size:16px;animation:downloadPop .22s ease-out}
+.download-indicator[data-state="error"] #download-indicator-label{color:#cf4f5b;font-size:16px;animation:downloadPop .22s ease-out}
+.download-indicator[hidden]{display:none}
+@keyframes downloadPop{from{transform:scale(.6);opacity:.2}to{transform:scale(1);opacity:1}}
+.tab{transition:background .14s,color .14s,border-color .14s,flex-basis .16s ease,transform .16s,opacity .16s}
+.tab-close{transition:background .14s,transform .14s,color .14s}
+.tab-close:hover{transform:scale(1.12) rotate(8deg)}
+.tab-close:active{transform:scale(.82)}
+.tab.pinned{flex:0 0 52px!important;min-width:52px!important;max-width:52px!important;justify-content:center;padding-inline:5px}
+.tab.pinned .tab-title{display:none}
+.tab.pinned .tab-close{display:none}
+.tab.pinned .favicon{width:18px;height:18px}
+.assistant-toggle{display:none}
+@media(prefers-reduced-motion:reduce){.jarvis-toggle,.jarvis-toggle img,.tab,.tab-close,.download-indicator{animation:none!important;transition:none!important}}
+
 /* Keep the new-tab control directly after the final tab, like a browser tab strip. */
 .tabs{flex:0 1 auto;width:max-content;max-width:calc(100% - 140px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
 .tabs::-webkit-scrollbar{display:none}

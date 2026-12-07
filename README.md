@@ -1,37 +1,62 @@
-# Jarvis Browser 1.1
+# Qwino 1.2
 
-Maintenance release based on the stable 1.0 installer. This release adds no browser features. It tidies the assistant side panel, makes active downloads easier to notice, and fixes opening completed downloads from the top of the downloads list.
+Qwino is an Electron/Chromium desktop browser with DuckDuckGo search and an optional local Ollama assistant. This 1.2 build applies the new lavender aperture identity and adds a branded new-tab page, system accent-color support, tab pinning, page context menus, and clearer activity feedback.
 
-## Release 1.1
+## Release highlights
 
-- **Side panel:** clearer spacing, steadier sizing and improved scrolling when the window is resized.
-- **Tabs:** the new-tab button stays beside the last tab; tabs narrow as the strip fills, then scroll together with the plus button when there is no room left.
-- **Download feedback:** visible progress animation also appears when the server has not yet reported a file size.
-- **Completed downloads:** the newest item appears first; clicking its filename or **Open** opens the downloaded file. Errors from Windows are shown instead of being silently ignored.
-- **Stability:** download paths are checked before opening, and stale or incomplete entries produce a clear message.
+- New multiresolution Qwino icon for Windows packaging, the browser window, and app UI. The original source image is kept in `src/assets/jarvis-original.png`.
+- New-tab page with a centered logo, search/address input, quick links, and a restrained pointer response.
+- Qwino toolbar button now sits beside the address field and shows idle, open, and working states.
+- System theme changes and Windows accent color are reflected in the browser UI; Light, Dark, and System remain available in Settings.
+- Added a small `QwinoBus` event/state module for renderer state updates.
+- Added contextual right-click menus for pages, links, images, text selection, and tabs; unsupported page actions are disabled.
+- Pinned tabs stay compact and cannot be closed until unpinned from their tab menu.
+- Downloads show progress, then a short success or failure mark.
+- Camera, microphone, and location permission checks are denied automatically. The Settings panel explains that these web features will not work.
+- AI context may include brief text from up to three other open web tabs. Stopping Qwino aborts both an Ollama request and an action sequence.
+
+## Known gaps in this build
+
+This is a functional 1.2 iteration, not every item in the extended design brief. It does not yet include sleeping/discardable tabs, floating selection toolbar, a visible in-page find bar, cursor trails/step labels over pages, customizable shortcut tiles, persistent AI learning, or dedicated task/calendar storage. Email writing and planning work as normal Ollama prompts; there is no separate workflow database. No password vault is implemented.
 
 ## Run
 
-Run `JarvisBrowser-1.1.0-Setup.exe` and launch **Jarvis Browser** from Start. The installer bundles Electron and Chromium; Node.js is not needed on the target computer. Ollama remains an optional, separately installed local service for the assistant.
+Run `release/Qwino-1.2.0-Setup.exe` and open **Qwino** from Start. Electron and Chromium are bundled; Node.js is not needed on the target PC. Ollama is optional and must be installed separately to use the local AI assistant.
 
 ## Build from source
 
-Requires Windows, Node.js and npm.
+Requires Node.js, npm, and network access to fetch Electron build artifacts.
+
+### Windows 11
 
 ```powershell
 npm install
 npm run dist
 ```
 
-The installer is written to `release/`. This project does not have a trusted code-signing certificate; Windows may still show a publisher or reputation warning for the installer.
+The installer is written to `release/`. The project has no trusted code-signing certificate. The app executable now contains its app icon and metadata, but the installer itself remains unsigned, so Windows Smart App Control or reputation-based warnings may still appear.
+
+### Linux
+
+Build on a Linux host (cross-building Linux packages from Windows is not supported by this project). Install Node.js 20+ and npm, then run:
+
+```bash
+chmod +x build-linux.sh
+./build-linux.sh
+```
+
+This creates x64 AppImage and Debian packages in `release/`. For Debian/Ubuntu, install the runtime libraries if needed: `libnss3`, `libatk1.0-0`, `libatk-bridge2.0-0`, `libcups2`, `libdrm2`, `libxkbcommon0`, `libXcomposite1`, `libXdamage1`, `libXfixes3`, `libXrandr2`, `libgbm1`, `libasound2`, and `libsecret-1-0`. Ollama remains separately installed. Encrypted local storage uses the desktop secret service when available; without it, Qwino falls back to local JSON for preferences and browsing history, so use a trusted Linux account and enable GNOME Keyring/KWallet for stronger at-rest protection.
 
 ## Project structure
 
-- `src/main.cjs` — Electron main process, browser tabs, download handling and IPC.
-- `src/preload.cjs` — limited renderer API exposed through `contextBridge`.
-- `src/app.js`, `src/index.html`, `src/style.css` — browser chrome and assistant panel.
-- `build/installer.nsh` — per-user browser registration and uninstaller cleanup.
+- `src/main.cjs` — browser window, tabs, permission policy, contextual menus, downloads, Ollama requests, and IPC.
+- `src/preload.cjs` — allowlisted API between the browser chrome and Electron main process.
+- `src/newtab-preload.cjs` — restricted search-only bridge for the trusted local new-tab page; ordinary websites receive no preload API.
+- `src/jarvis-bus.js` — renderer event/state bus.
+- `src/index.html`, `src/app.js`, `src/style.css` — browser chrome and Qwino side panel.
+- `src/newtab.html`, `src/newtab.js`, `src/newtab.css` — branded new-tab page.
+- `src/assets/` — supplied source icon, UI PNG sizes, and Windows ICO.
+- `build/icon.ico`, `build/icon.png`, `build/installer.nsh` — Windows/Linux package icons and Windows per-user browser registration.
+- `build-linux.sh` — Linux AppImage and Debian package build entry point.
 
-## Source backup
-
-The repository includes the buildable 1.1 project and the recovered 1.0 source files under `archive/1.0/`. A ready-to-save snapshot is available as [JarvisBrowser-1.1.0-source.zip](archives/JarvisBrowser-1.1.0-source.zip). It omits generated dependencies and caches; run `npm install` before building.
+`archives/Qwino-1.2.0-source.zip` contains this buildable source snapshot. `release/Qwino-1.1.0-source.zip` preserves the previous 1.1 source snapshot.

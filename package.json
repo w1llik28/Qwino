@@ -1,22 +1,23 @@
 {
-  "name": "jarvis-browser",
-  "version": "1.1.0",
+  "name": "qwino-browser",
+  "version": "1.2.0",
   "description": "Windows browser with a local Ollama assistant",
-  "author": "Jarvis Browser",
+  "author": "Qwino",
   "main": "src/main.cjs",
   "private": true,
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis",
-    "dist:dir": "electron-builder --win dir"
+    "dist:dir": "electron-builder --win dir",
+    "dist:linux": "electron-builder --linux AppImage deb"
   },
   "devDependencies": {
     "electron": "45.4.1",
     "electron-builder": "26.18.1"
   },
   "build": {
-    "appId": "ai.jarvis.webassistant",
-    "productName": "Jarvis Browser",
+    "appId": "ai.qwino.browser",
+    "productName": "Qwino",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -29,17 +30,25 @@
       "target": [
         "nsis"
       ],
-      "artifactName": "JarvisBrowser-${version}-Setup.${ext}",
+      "artifactName": "Qwino-${version}-Setup.${ext}",
       "icon": "icon.ico",
-      "signAndEditExecutable": false,
+      "signExecutable": false,
       "requestedExecutionLevel": "asInvoker"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Network;WebBrowser",
+      "icon": "icon.png",
+      "executableName": "qwino",
+      "artifactName": "Qwino-${version}-${arch}.${ext}",
+      "synopsis": "Chromium browser with a local Ollama assistant"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Jarvis Browser",
+      "shortcutName": "Qwino",
       "include": "build/installer.nsh",
       "installerIcon": "icon.ico",
       "uninstallerIcon": "icon.ico"

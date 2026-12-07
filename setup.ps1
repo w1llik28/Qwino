@@ -25,7 +25,7 @@ if (-not $npmPath) {
     if (-not $npmPath) { throw 'Node.js was installed but npm.cmd is not visible yet. Close this window, reopen PowerShell, and run setup.ps1 again.' }
 }
 
-Write-Host 'Installing Jarvis Browser dependencies (Chromium runtime included)...' -ForegroundColor Cyan
+Write-Host 'Installing Qwino dependencies (Chromium runtime included)...' -ForegroundColor Cyan
 & $npmPath install
 if ($LASTEXITCODE -ne 0) { throw "Dependency installation failed (npm exit $LASTEXITCODE). Check your internet connection and rerun setup.ps1." }
-Write-Host 'Setup complete. Run .\start.ps1 to launch Jarvis Browser.' -ForegroundColor Green
+Write-Host 'Setup complete. Run .\start.ps1 to launch Qwino.' -ForegroundColor Green
