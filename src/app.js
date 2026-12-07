@@ -8,18 +8,18 @@ const i18n = {
     assistant:'Asistent', bookmarks:'Záložky', history:'Historie', downloads:'Stahování', extensions:'Rozšíření', settings:'Nastavení',
     webAssistant:'Webový asistent', searchAddress:'Hledat nebo zadejte adresu', back:'Zpět', forward:'Vpřed', reload:'Obnovit stránku',
     addBookmark:'Přidat záložku', hidePanel:'Skrýt panel', newTab:'Nová karta', welcome:'Váš asistent na webu',
-    welcomeText:'Zeptejte se na otevřenou stránku nebo nechte Jarvis připravit konkrétní kroky.',
+    welcomeText:'Zeptejte se na otevřenou stránku nebo nechte Qwino připravit konkrétní kroky.',
     suggestSummary:'Shrň stránku', suggestFind:'Najdi hlavní informace', suggestForm:'Vyplň formulář podle pokynů',
-    prompt:'Napište Jarvisovi… (Enter odešle)', context:'Kontext stránky', submit:'Odeslat ↑', working:'Připravuji odpověď…',
+    prompt:'Napište Qwinoovi… (Enter odešle)', context:'Kontext stránky', submit:'Odeslat ↑', working:'Připravuji odpověď…',
     reviewHint:'Obsah stránky beru jako nedůvěryhodný. Navržené akce si před spuštěním zkontrolujte.',
-    askTitle:'JARVIS', proposed:'Navržené kroky', runPlan:'Spustit zkontrolovaný plán', noItems:'Zatím tu nic není.',
+    askTitle:'QWINO', proposed:'Navržené kroky', runPlan:'Spustit zkontrolovaný plán', noItems:'Zatím tu nic není.',
     remove:'Odebrat', open:'Otevřít', ollamaUrl:'Adresa Ollama', loadModels:'Načíst modely', loadingModels:'Připojuji…',
     ollamaHelp:'Ollama musí běžet lokálně. Nainstalujte ji a stáhněte model, například: ollama pull qwen3:8b',
     model:'Model', chooseModel:'Vyberte model', noModels:'Nejprve načtěte modely', appearance:'Vzhled',
     systemTheme:'Podle Windows', lightTheme:'Světlý', darkTheme:'Tmavý', language:'Jazyk', systemLanguage:'Podle Windows',
     czech:'Čeština', english:'English', timeout:'Časový limit AI (sekundy)', usePage:'Předávat AI text otevřené stránky',
     dataHeading:'Data prohlížení', clearHistory:'Vymazat historii prohlížení', resetSettings:'Obnovit výchozí nastavení',
-    assistantPrivacy:'Text stránky se odešle pouze na nastavenou Ollama adresu. Jarvis navržené kroky ukáže před jejich provedením.',
+    assistantPrivacy:'Text stránky se odešle pouze na nastavenou Ollama adresu. Qwino navržené kroky ukáže před jejich provedením.',
     connected:'Ollama je dostupná.', disconnected:'Ollama není dostupná.', noModelsFound:'Ollama běží, ale nemá stažený žádný model.',
     modelsLoaded:n=>`Načteno modelů: ${n}`, bookmarkAdded:'Záložka přidána.', bookmarkRemoved:'Záložka odebrána.',
     cannotBookmark:'Na této stránce nelze vytvořit záložku.', historyCleared:'Historie byla vymazána.', settingsReset:'Nastavení bylo obnoveno.',
@@ -36,27 +36,28 @@ const i18n = {
     planFailed:'Plán se zastavil', actionDone:'Hotovo', newTabTitle:'Nová karta', closeTab:'Zavřít kartu',
     actionClick:text=>`Kliknout na „${text}“`, actionType:selector=>`Napsat do pole ${selector}`, actionNavigate:url=>`Otevřít ${url}`, actionScroll:amount=>`Posunout stránku (${amount})`,
     failedPage:'Stránku se nepodařilo načíst', bookmarksTitle:'ZÁLOŽKY', historyTitle:'NEDÁVNÉ STRÁNKY',
-    downloadsTitle:'SOUBORY', settingsTitle:'NASTAVENÍ', assistantTitle:'JARVIS ASSISTANT',
+    downloadsTitle:'SOUBORY', settingsTitle:'NASTAVENÍ', assistantTitle:'QWINO ASSISTANT',
     timeStarted:'zahájeno', timeProgress:'stahuje se', timeCompleted:'dokončeno', timeCancelled:'zrušeno', timeInterrupted:'přerušeno',
     confirmClear:'Opravdu chcete vymazat historii prohlížení?', clearHistoryHelp:'Vymaže uložené adresy stránek. Záložky zůstanou zachované.',
     settingsHelp:'Volby se ukládají do tohoto uživatelského profilu Windows.'
+    ,permissionNotice:'Ochrana soukromí: kamera, mikrofon a poloha jsou pro weby vždy automaticky zamítnuty.'
   },
   en: {
     assistant:'Assistant', bookmarks:'Bookmarks', history:'History', downloads:'Downloads', extensions:'Extensions', settings:'Settings',
     webAssistant:'Web assistant', searchAddress:'Search or enter address', back:'Back', forward:'Forward', reload:'Reload page',
     addBookmark:'Add bookmark', hidePanel:'Hide panel', newTab:'New tab', welcome:'Your assistant on the web',
-    welcomeText:'Ask about the open page or have Jarvis prepare a short action plan.',
+    welcomeText:'Ask about the open page or have Qwino prepare a short action plan.',
     suggestSummary:'Summarize page', suggestFind:'Find key information', suggestForm:'Fill a form from my instructions',
-    prompt:'Message Jarvis… (Enter to send)', context:'Page context', submit:'Send ↑', working:'Preparing a response…',
+    prompt:'Message Qwino… (Enter to send)', context:'Page context', submit:'Send ↑', working:'Preparing a response…',
     reviewHint:'Page content is treated as untrusted. Review suggested actions before running them.',
-    askTitle:'JARVIS', proposed:'Proposed actions', runPlan:'Run reviewed plan', noItems:'Nothing here yet.',
+    askTitle:'QWINO', proposed:'Proposed actions', runPlan:'Run reviewed plan', noItems:'Nothing here yet.',
     remove:'Remove', open:'Open', ollamaUrl:'Ollama address', loadModels:'Load models', loadingModels:'Connecting…',
     ollamaHelp:'Ollama must be running locally. Install it and download a model, for example: ollama pull qwen3:8b',
     model:'Model', chooseModel:'Choose a model', noModels:'Load models first', appearance:'Appearance',
     systemTheme:'Follow Windows', lightTheme:'Light', darkTheme:'Dark', language:'Language', systemLanguage:'Follow Windows',
     czech:'Čeština', english:'English', timeout:'AI timeout (seconds)', usePage:'Send the open page text to AI',
     dataHeading:'Browsing data', clearHistory:'Clear browsing history', resetSettings:'Restore default settings',
-    assistantPrivacy:'Page text is sent only to the configured Ollama address. Jarvis shows proposed actions before running them.',
+    assistantPrivacy:'Page text is sent only to the configured Ollama address. Qwino shows proposed actions before running them.',
     connected:'Ollama is available.', disconnected:'Ollama is unavailable.', noModelsFound:'Ollama is running, but no models are installed.',
     modelsLoaded:n=>`Loaded ${n} model(s)`, bookmarkAdded:'Bookmark added.', bookmarkRemoved:'Bookmark removed.',
     cannotBookmark:'This page cannot be bookmarked.', historyCleared:'Browsing history cleared.', settingsReset:'Settings restored.',
@@ -73,10 +74,10 @@ const i18n = {
     planFailed:'Plan stopped', actionDone:'Done', newTabTitle:'New tab', closeTab:'Close tab',
     actionClick:text=>`Click “${text}”`, actionType:selector=>`Type in ${selector}`, actionNavigate:url=>`Open ${url}`, actionScroll:amount=>`Scroll page (${amount})`,
     failedPage:'Could not load page', bookmarksTitle:'BOOKMARKS', historyTitle:'RECENT PAGES',
-    downloadsTitle:'FILES', settingsTitle:'SETTINGS', assistantTitle:'JARVIS ASSISTANT',
+    downloadsTitle:'FILES', settingsTitle:'SETTINGS', assistantTitle:'QWINO ASSISTANT',
     timeStarted:'started', timeProgress:'downloading', timeCompleted:'complete', timeCancelled:'cancelled', timeInterrupted:'interrupted',
     confirmClear:'Clear browsing history?', clearHistoryHelp:'Stored page addresses will be deleted. Bookmarks are kept.',
-    settingsHelp:'Preferences are saved in this Windows user profile.'
+    settingsHelp:'Preferences are saved in this Windows user profile.', permissionNotice:'Privacy: camera, microphone, and location requests are always denied for websites.'
   }
 };
 const state = {
@@ -88,7 +89,7 @@ const state = {
   ollama: localStorage.getItem('jarvis.ollama') || 'http://localhost:11434',
   timeout: Math.max(30, Math.min(300, Number(localStorage.getItem('jarvis.timeout')) || 120)),
   usePage: localStorage.getItem('jarvis.usePage') !== 'false',
-  githubRepo: localStorage.getItem('jarvis.githubRepo') || 'w1llik28/Jarvis',
+  githubRepo: localStorage.getItem('jarvis.githubRepo') || 'w1llik28/Qwino',
   homepage: localStorage.getItem('jarvis.homepage') || 'https://duckduckgo.com/'
   ,searchEngine: localStorage.getItem('jarvis.searchEngine') || 'duckduckgo'
 };
@@ -104,7 +105,7 @@ function setAddress(url) { $('#address').value = url || ''; $('#back').disabled 
 
 function applyLanguage() {
   document.documentElement.lang = lang();
-  $('#toggle-sidebar').querySelector('span:last-child').textContent = t('assistant');
+  $('#toggle-sidebar').title = lang()==='cs' ? 'Otevřít / zavřít Qwino (Ctrl+J)' : 'Open / close Qwino (Ctrl+J)';
   $('#address').placeholder = t('searchAddress');
   $('#back').title = t('back'); $('#forward').title = t('forward'); $('#reload').title = t('reload');
   $('#new-tab').title = `${t('newTab')} (Ctrl+T)`; $('#bookmark-current').title = t('addBookmark'); $('#close-sidebar').title = t('hidePanel');
@@ -116,20 +117,21 @@ function applyLanguage() {
 function applyTheme() {
   const dark = state.theme === 'dark' || (state.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.body.classList.toggle('theme-dark', dark); document.body.classList.toggle('theme-system', state.theme === 'system');
+  window.QwinoBus?.setState('appearance', { dark, accent:getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() });
   window.jarvis?.saveSettings({ theme: state.theme }).catch(() => {});
 }
 
 function renderTabs() {
   const root = $('#tabs'); const newTabButton = $('#new-tab'); root.replaceChildren(); root.classList.toggle('many',state.tabs.length>=6); root.classList.toggle('crowded',state.tabs.length>=12);
   for (const tab of state.tabs) {
-    const button = document.createElement('div'); button.className = `tab${tab.id === state.activeId ? ' active' : ''}`; button.title = tab.url || tab.title; button.role = 'tab';button.tabIndex=0;button.setAttribute('aria-selected',String(tab.id===state.activeId));
+    const button = document.createElement('div'); button.className = `tab${tab.id === state.activeId ? ' active' : ''}${tab.pinned?' pinned':''}`; button.title = tab.url || tab.title; button.role = 'tab';button.tabIndex=0;button.setAttribute('aria-selected',String(tab.id===state.activeId));
     const icon = document.createElement('span'); icon.className = 'favicon'; icon.textContent = tab.loading ? '·' : (tab.title || 'J').trim().charAt(0).toUpperCase();
     const title = document.createElement('span'); title.className = 'tab-title'; title.textContent = tab.title || t('newTabTitle');
     const close = document.createElement('button'); close.type = 'button'; close.className = 'tab-close'; close.textContent = '×'; close.title = t('closeTab');
     close.addEventListener('click', event => { event.stopPropagation(); window.jarvis.closeTab(tab.id); });
     button.append(icon, title);
     if(tab.audible||tab.muted){const audio=document.createElement('button');audio.type='button';audio.className='tab-audio';audio.title=tab.muted?'Zapnout zvuk':'Ztlumit kartu';audio.textContent=tab.muted?'◖':'♪';audio.addEventListener('click',event=>{event.stopPropagation();window.jarvis.muteTab(tab.id)});button.append(audio)}
-    button.append(close); button.addEventListener('click', () => window.jarvis.activateTab(tab.id));button.addEventListener('auxclick',event=>{if(event.button===1){event.preventDefault();window.jarvis.closeTab(tab.id)}}); root.append(button);
+    button.append(close); button.addEventListener('click', () => window.jarvis.activateTab(tab.id));button.addEventListener('auxclick',event=>{if(event.button===1){event.preventDefault();window.jarvis.closeTab(tab.id)}});button.addEventListener('contextmenu',event=>{event.preventDefault();window.jarvis.showTabMenu(tab.id)}); root.append(button);
   }
   root.append(newTabButton);
 }
@@ -162,6 +164,7 @@ function rememberVisit(url, title) {
 
 function switchPanel(panel, open = true) {
   state.panel = panel; document.body.classList.toggle('sidebar-open', open); applyLanguage(); renderPanel(); window.jarvis.setSidebar(open);
+  $('#toggle-sidebar').classList.toggle('active',open);window.QwinoBus?.setState('jarvis',{open,busy:state.busy,tabId:state.activeId});
   if (open && panel === 'settings' && !state.modelsLoaded) loadModels({ quiet: true });
   if (open && panel === 'downloads') window.jarvis.listDownloads().then(items=>{state.downloads=items;renderPanel()});
 }
@@ -177,7 +180,7 @@ function initChat() {
 function drawMessage(message) {
   const root = $('#messages'); if (!root) return;
   const bubble = document.createElement('article'); bubble.className = `message ${message.role}`;
-  if (message.role === 'assistant') { const meta = document.createElement('div'); meta.className = 'message-meta'; meta.textContent = 'JARVIS'; bubble.append(meta); }
+  if (message.role === 'assistant') { const meta = document.createElement('div'); meta.className = 'message-meta'; meta.textContent = 'QWINO'; bubble.append(meta); }
   const content = document.createElement('div'); content.textContent = message.text; bubble.append(content);
   if (message.actions?.length) {
     const plan = document.createElement('section'); plan.className = 'action-plan';
@@ -187,10 +190,10 @@ function drawMessage(message) {
     run.addEventListener('click', async () => {
       const sensitive=message.actions.some(action=>action.type==='clickText'&&/(submit|send|purchase|pay|delete|confirm|order|odeslat|koupit|plat|smaz|objednat|zaplat)/i.test(action.text));
       if(sensitive&&!confirm('Tento krok může odeslat formulář, provést platbu nebo smazat obsah. Opravdu ho chcete spustit?'))return;
-      run.disabled = true; run.textContent = t('working');
+      run.disabled = true; run.textContent = t('working');state.busy=true;$('#toggle-sidebar').classList.add('working');window.QwinoBus?.setState('jarvis',{open:true,busy:true,tabId:state.activeId});
       try { const result = await window.jarvis.runActions(message.actions); addMessage('assistant', `${t('actionDone')}: ${result.join(' ')}`); }
       catch (error) { addMessage('error', `${t('planFailed')}: ${errorText(error)}`); }
-      finally { run.textContent = t('actionDone'); }
+      finally { state.busy=false;$('#toggle-sidebar').classList.remove('working');window.QwinoBus?.setState('jarvis',{open:document.body.classList.contains('sidebar-open'),busy:false,tabId:state.activeId});run.textContent = t('actionDone'); }
     });
     plan.append(label, list, run); bubble.append(plan);
   }
@@ -220,7 +223,7 @@ async function sendPrompt() {
   if (state.busy) return;
   const prompt = $('#prompt')?.value.trim(); if (!prompt) return;
   const usePage = $('#use-context')?.checked ?? state.usePage;
-  addMessage('user', prompt); $('#prompt').value = ''; state.busy = true; $('#send').disabled = false; $('#send').textContent='STOP';$('#send').classList.add('is-stop');
+  addMessage('user', prompt); $('#prompt').value = ''; state.busy = true; $('#toggle-sidebar').classList.add('working');window.QwinoBus?.setState('jarvis',{open:true,busy:true,tabId:state.activeId}); $('#send').disabled = false; $('#send').textContent='STOP';$('#send').classList.add('is-stop');
   const pending = document.createElement('div'); pending.className = 'message assistant pending'; pending.id = 'pending'; pending.textContent = t('working'); $('#messages').append(pending);
   try {
     if (!state.modelsLoaded) { const connected = await loadModels({ quiet: true }); if (!connected) throw new Error(t('errOllamaDown')); }
@@ -229,7 +232,7 @@ async function sendPrompt() {
     const result = await window.jarvis.ask({ baseUrl: state.ollama, model: state.model, prompt, usePage, timeoutMs: state.timeout * 1000, language: lang(), history: state.chat.slice(-13) });
     $('#pending')?.remove(); addMessage('assistant', result.reply, result.actions);
   } catch (error) { $('#pending')?.remove(); addMessage('error', errorText(error)); }
-  finally { state.busy = false; if ($('#send')) { $('#send').disabled = false; $('#send').textContent = t('submit');$('#send').classList.remove('is-stop'); } }
+  finally { state.busy = false; $('#toggle-sidebar').classList.remove('working');window.QwinoBus?.setState('jarvis',{open:document.body.classList.contains('sidebar-open'),busy:false,tabId:state.activeId}); if ($('#send')) { $('#send').disabled = false; $('#send').textContent = t('submit');$('#send').classList.remove('is-stop'); } }
 }
 
 function makeRow(title, subtitle, buttonText, action) {
@@ -292,19 +295,19 @@ function renderSettings() {
     <section class="setting-group"><label class="setting-label" for="github-repo">GitHub Releases repozitář</label><div class="setting-line"><input id="github-repo" class="field" value="${esc(state.githubRepo)}"><button id="check-updates" class="secondary-button">Zkontrolovat</button></div><p id="update-status" class="setting-help"></p></section>
     <section class="setting-group"><label class="context-toggle"><input id="use-page-setting" type="checkbox" ${state.usePage?'checked':''}> ${esc(t('usePage'))}</label></section>
     <section class="setting-group"><label class="setting-label">${esc(t('dataHeading'))}</label><button id="clear-history" class="secondary-button">${esc(t('clearHistory'))}</button><p class="setting-help">${esc(t('clearHistoryHelp'))}</p></section>
-    <section class="setting-group"><button id="reset-settings" class="secondary-button">${esc(t('resetSettings'))}</button></section><div class="callout">${esc(t('assistantPrivacy'))}<br>${esc(t('settingsHelp'))}</div></div>`;
+    <section class="setting-group"><button id="reset-settings" class="secondary-button">${esc(t('resetSettings'))}</button></section><div class="callout">${esc(t('assistantPrivacy'))}<br>${esc(t('settingsHelp'))}<br><br>${esc(t('permissionNotice'))}</div></div>`;
   $('#ollama-url').addEventListener('change',event=>{try{state.ollama=normalizeBase(event.target.value);localStorage.setItem('jarvis.ollama',state.ollama);state.modelsLoaded=false;loadModels({quiet:true})}catch(error){toast(errorText(error));event.target.value=state.ollama}});
   $('#check-ollama').addEventListener('click',()=>loadModels());$('#model').addEventListener('change',event=>{state.model=event.target.value;localStorage.setItem('jarvis.model',state.model)});
   $('#language').addEventListener('change',event=>{state.language=event.target.value;localStorage.setItem('jarvis.language',state.language);applyLanguage();renderPanel()});
   $('#theme').addEventListener('change',event=>{state.theme=event.target.value;localStorage.setItem('jarvis.theme',state.theme);applyTheme()});
   $('#homepage').addEventListener('change',event=>{try{const url=new URL(event.target.value);if(!['http:','https:'].includes(url.protocol))throw Error();state.homepage=url.href;localStorage.setItem('jarvis.homepage',state.homepage)}catch{event.target.value=state.homepage;toast('Zadejte platnou adresu HTTP nebo HTTPS.')}});
   $('#search-engine').addEventListener('change',event=>{state.searchEngine=event.target.value;localStorage.setItem('jarvis.searchEngine',state.searchEngine);window.jarvis.saveSettings({searchEngine:state.searchEngine})});
-  $('#github-repo').addEventListener('change',event=>{state.githubRepo=event.target.value.trim()||'w1llik28/Jarvis';localStorage.setItem('jarvis.githubRepo',state.githubRepo);window.jarvis.saveSettings({githubRepo:state.githubRepo})});
+  $('#github-repo').addEventListener('change',event=>{state.githubRepo=event.target.value.trim()||'w1llik28/Qwino';localStorage.setItem('jarvis.githubRepo',state.githubRepo);window.jarvis.saveSettings({githubRepo:state.githubRepo})});
   $('#check-updates').addEventListener('click',()=>checkForUpdates(false));checkForUpdates(true);
   $('#timeout').addEventListener('change',event=>{state.timeout=Math.max(30,Math.min(300,Number(event.target.value)||120));event.target.value=state.timeout;localStorage.setItem('jarvis.timeout',String(state.timeout))});
   $('#use-page-setting').addEventListener('change',event=>{state.usePage=event.target.checked;localStorage.setItem('jarvis.usePage',String(state.usePage))});
   $('#clear-history').addEventListener('click',()=>{if(confirm(t('confirmClear'))){state.history=[];persistHistory();renderPanel();toast(t('historyCleared'))}});
-  $('#reset-settings').addEventListener('click',()=>{for(const key of ['jarvis.theme','jarvis.language','jarvis.model','jarvis.ollama','jarvis.timeout','jarvis.usePage','jarvis.homepage','jarvis.githubRepo','jarvis.searchEngine'])localStorage.removeItem(key);state.theme='system';state.language='system';state.model='';state.ollama='http://localhost:11434';state.timeout=120;state.usePage=true;state.homepage='https://duckduckgo.com/';state.searchEngine='duckduckgo';state.githubRepo='w1llik28/Jarvis';state.models=[];state.modelsLoaded=false;window.jarvis.saveSettings({theme:'system',githubRepo:state.githubRepo,searchEngine:'duckduckgo'});applyTheme();applyLanguage();renderPanel();loadModels({quiet:true});toast(t('settingsReset'))});
+  $('#reset-settings').addEventListener('click',()=>{for(const key of ['jarvis.theme','jarvis.language','jarvis.model','jarvis.ollama','jarvis.timeout','jarvis.usePage','jarvis.homepage','jarvis.githubRepo','jarvis.searchEngine'])localStorage.removeItem(key);state.theme='system';state.language='system';state.model='';state.ollama='http://localhost:11434';state.timeout=120;state.usePage=true;state.homepage='https://duckduckgo.com/';state.searchEngine='duckduckgo';state.githubRepo='w1llik28/Qwino';state.models=[];state.modelsLoaded=false;window.jarvis.saveSettings({theme:'system',githubRepo:state.githubRepo,searchEngine:'duckduckgo'});applyTheme();applyLanguage();renderPanel();loadModels({quiet:true});toast(t('settingsReset'))});
 }function normalizeBase(value) {
   try { const url = new URL(value.trim()); if (!['http:','https:'].includes(url.protocol)) throw new Error(); return url.origin; }
   catch { throw new Error(t('badUrl')); }
@@ -350,7 +353,7 @@ async function checkForUpdates(silent=true){
 
 $('#address-form').addEventListener('submit', async event => { event.preventDefault(); try { await window.jarvis.go($('#address').value); $('#address').blur(); } catch (error) { toast(errorText(error)); } });
 $('#back').addEventListener('click', () => window.jarvis.back()); $('#forward').addEventListener('click', () => window.jarvis.forward()); $('#reload').addEventListener('click', () => window.jarvis.reload());
-$('#new-tab').addEventListener('click', () => window.jarvis.createTab(state.homepage)); $('#bookmark-current').addEventListener('click', toggleBookmark);
+$('#new-tab').addEventListener('click', () => window.jarvis.createTab()); $('#bookmark-current').addEventListener('click', toggleBookmark);
 $('#toggle-sidebar').addEventListener('click', () => document.body.classList.contains('sidebar-open') ? switchPanel(state.panel, false) : switchPanel('chat'));
 $('#close-sidebar').addEventListener('click', () => switchPanel(state.panel, false)); $('#settings-quick').addEventListener('click', () => switchPanel('settings'));
 document.querySelectorAll('.panel-tab').forEach(button => button.addEventListener('click', () => switchPanel(button.dataset.panel)));
@@ -358,20 +361,36 @@ $('#address').addEventListener('focus', event => event.target.select());
 
 window.addEventListener('keydown', event => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'l') { event.preventDefault(); $('#address').focus(); }
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 't') { event.preventDefault(); window.jarvis.createTab(state.homepage); }
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 't') { event.preventDefault(); window.jarvis.createTab(); }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'w') { event.preventDefault(); if (state.activeId) window.jarvis.closeTab(state.activeId); }
   if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 't') { event.preventDefault(); window.jarvis.restoreClosedTab(); }
+  if ((event.ctrlKey||event.metaKey) && event.key.toLowerCase()==='f'){event.preventDefault();const q=prompt('Najít na stránce:');if(q)window.jarvis.findInPage(q)}
+  if ((event.ctrlKey||event.metaKey) && event.key.toLowerCase()==='j'){event.preventDefault();switchPanel('chat',!document.body.classList.contains('sidebar-open'))}
+  if ((event.ctrlKey||event.metaKey) && event.key===','){event.preventDefault();switchPanel('settings')}
+  if ((event.ctrlKey||event.metaKey) && event.shiftKey && event.key.toLowerCase()==='b'){event.preventDefault();$('#bookmark-bar').hidden=!$('#bookmark-bar').hidden}
   if (event.ctrlKey && event.shiftKey && event.key === 'Escape') { event.preventDefault(); window.jarvis.stopAI(); }
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'b') { event.preventDefault(); switchPanel('bookmarks'); }
 });
-window.jarvis.on('tabs:changed', data => { state.tabs = data.tabs; state.activeId = data.activeId; renderTabs(); const tab=activeTab(); setAddress(tab?.url); $('#bookmark-current').textContent=isBookmarked(tab?.url)?'★':'☆'; });
+window.jarvis.on('tabs:changed', data => { state.tabs = data.tabs; state.activeId = data.activeId;window.QwinoBus?.setState('tabs',data);window.QwinoBus?.emit('tabs:changed',data); renderTabs(); const tab=activeTab(); setAddress(tab?.url); $('#bookmark-current').textContent=isBookmarked(tab?.url)?'★':'☆'; });
 window.jarvis.on('tab:focused', tab => { state.activeId=tab.id; setAddress(tab.url); $('#bookmark-current').textContent=isBookmarked(tab.url)?'★':'☆'; });
 window.jarvis.on('tab:navigated', data => { const tab=state.tabs.find(item=>item.id===data.id); if(tab){tab.url=data.url;tab.title=data.title||tab.title} if(data.id===state.activeId){setAddress(data.url);$('#bookmark-current').textContent=isBookmarked(data.url)?'★':'☆'} rememberVisit(data.url,data.title);renderTabs(); });
 window.jarvis.on('tab:loading', data => { const tab=state.tabs.find(item=>item.id===data.id); if(tab)tab.loading=data.loading;renderTabs(); });
 window.jarvis.on('tab:error', data => toast(`${t('failedPage')}: ${data.message}`));
-function updateDownloadIndicator(){const active=state.downloads.filter(x=>['started','progressing','interrupted'].includes(x.state));const button=$('#download-indicator');if(!button)return;button.hidden=!active.length;if(!active.length)return;const total=active.reduce((sum,x)=>sum+(x.total||0),0),received=active.reduce((sum,x)=>sum+(x.received||0),0),percent=total?Math.round(received/total*100):0;$('#download-indicator-label').textContent=total?`${percent}%`:`${active.length}…`;button.title=active.length===1?`Stahuji ${active[0].filename} (${percent}%)`:`Stahuji ${active.length} soubory`;button.style.setProperty('--download-progress',`${percent}%`)}
+let downloadNoticeTimer;
+function updateDownloadIndicator(){const active=state.downloads.filter(x=>['started','progressing'].includes(x.state)||(x.state==='interrupted'&&x.paused));const button=$('#download-indicator');if(!button)return;if(active.length){clearTimeout(downloadNoticeTimer);button.hidden=false;button.dataset.state='active';button.querySelector('.download-ring').hidden=false;const total=active.reduce((sum,x)=>sum+(x.total||0),0),received=active.reduce((sum,x)=>sum+(x.received||0),0),percent=total?Math.round(received/total*100):0;$('#download-indicator-label').textContent=total?`${percent}%`:`${active.length}…`;button.title=active.length===1?`Stahuji ${active[0].filename} (${percent}%)`:`Stahuji ${active.length} soubory`;button.style.setProperty('--download-progress',`${percent}%`);return}const latest=state.downloads.find(x=>['completed','cancelled','interrupted'].includes(x.state));if(!latest){button.hidden=true;return}button.hidden=false;button.dataset.state=latest.state==='completed'?'complete':'error';button.querySelector('.download-ring').hidden=true;$('#download-indicator-label').textContent=latest.state==='completed'?'✓':'×';button.title=latest.state==='completed'?`Staženo: ${latest.filename}`:`Stahování selhalo: ${latest.filename}`;clearTimeout(downloadNoticeTimer);downloadNoticeTimer=setTimeout(()=>{if(!state.downloads.some(x=>['started','progressing'].includes(x.state)||(x.state==='interrupted'&&x.paused)))button.hidden=true},1900)}
 $('#download-indicator').addEventListener('click',()=>switchPanel('downloads'));
-window.jarvis.on('download:changed', data => { const previous=state.downloads.find(item=>item.id===data.id);const index=state.downloads.findIndex(item=>item.id===data.id);if(index>=0)state.downloads[index]=data;else state.downloads.unshift(data);updateDownloadIndicator();if(data.state==='started'&&!previous)toast(`Stahování zahájeno: ${data.filename}`);if(data.state==='completed'&&previous?.state!=='completed')toast(`Staženo: ${data.filename}`);if(data.state==='interrupted'&&!data.paused)toast(`Stahování přerušeno: ${data.filename}`);if(state.panel==='downloads')renderPanel(); });
+window.jarvis.on('download:changed', data => { const previous=state.downloads.find(item=>item.id===data.id);const index=state.downloads.findIndex(item=>item.id===data.id);if(index>=0)state.downloads[index]=data;else state.downloads.unshift(data);window.QwinoBus?.setState('downloads',state.downloads);window.QwinoBus?.emit('downloads:changed',data);updateDownloadIndicator();if(data.state==='started'&&!previous)toast(`Stahování zahájeno: ${data.filename}`);if(data.state==='completed'&&previous?.state!=='completed')toast(`Staženo: ${data.filename}`);if(data.state==='interrupted'&&!data.paused)toast(`Stahování přerušeno: ${data.filename}`);if(state.panel==='downloads')renderPanel(); });
+window.jarvis.on('appearance:changed', appearance=>{document.documentElement.style.setProperty('--windows-accent',appearance.accent);document.documentElement.style.setProperty('--accent-soft',`color-mix(in srgb, ${appearance.accent} 13%, transparent)`);if(state.theme==='system')document.body.classList.toggle('theme-dark',appearance.dark);window.QwinoBus?.setState('appearance',appearance)});
+window.jarvis.on('jarvis:selection', text=>{switchPanel('chat');$('#prompt')?.focus();if($('#prompt'))$('#prompt').value=`Vysvětli tento výběr:\n${text}`});
+window.jarvis.on('page:find-request',()=>{const q=prompt('Najít na stránce:');if(q)window.jarvis.findInPage(q)});
+window.jarvis.on('shortcut:find',()=>{const q=prompt('Najít na stránce:');if(q)window.jarvis.findInPage(q)});
+window.jarvis.on('shortcut:jarvis',()=>switchPanel('chat',!document.body.classList.contains('sidebar-open')));
+window.jarvis.on('shortcut:settings',()=>switchPanel('settings'));
+window.jarvis.on('shortcut:bookmarkbar',()=>$('#bookmark-bar').hidden=!$('#bookmark-bar').hidden);
+window.jarvis.on('shortcut:escape',()=>{if(state.busy)window.jarvis.stopAI();else if(document.body.classList.contains('sidebar-open'))switchPanel(state.panel,false)});
+window.jarvis.on('ui:toast',message=>toast(message));
+window.QwinoBus?.setState('tabs',state.tabs);
+window.jarvis.appearance().then(appearance=>{document.documentElement.style.setProperty('--windows-accent',appearance.accent);document.documentElement.style.setProperty('--accent-soft',`color-mix(in srgb, ${appearance.accent} 13%, transparent)`);if(state.theme==='system')document.body.classList.toggle('theme-dark',appearance.dark)}).catch(()=>{});
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if(state.theme==='system')applyTheme(); });
 applyTheme(); applyLanguage(); renderBookmarks(); renderPanel();
 window.jarvis.loadHistory().then(items=>{if(Array.isArray(items)){const legacy=state.history;state.history=items;if(!items.length&&legacy.length){localStorage.removeItem('jarvis.history')}if(items.length)localStorage.removeItem('jarvis.history');if(state.panel==='history')renderPanel()}}).catch(error=>console.error('History load failed',error));

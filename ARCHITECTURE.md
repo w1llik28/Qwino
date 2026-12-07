@@ -1,4 +1,4 @@
-# Jarvis Browser — project notes
+# Qwino — project notes
 
 ## Runtime
 

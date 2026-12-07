@@ -4,30 +4,32 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src http://127.0.0.1:11434 http://localhost:11434">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jarvis Browser</title>
+  <title>Qwino</title>
+  <link rel="icon" type="image/png" href="./assets/jarvis-icon-32.png">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body class="theme-system">
   <header class="chrome">
     <div class="tab-strip">
       <div id="tabs" class="tabs" role="tablist"><button id="new-tab" class="icon-button new-tab" title="Nová karta (Ctrl+T)" aria-label="Nová karta">＋</button></div>
-      <div class="window-tools"><button id="toggle-sidebar" class="toolbar-button assistant-toggle"><span class="sparkle">✦</span><span>Asistent</span></button></div>
+      <div class="window-tools"></div>
     </div>
     <div class="nav-row">
       <button id="back" class="icon-button" title="Zpět">‹</button>
       <button id="forward" class="icon-button" title="Vpřed">›</button>
       <button id="reload" class="icon-button" title="Obnovit">↻</button>
       <form id="address-form" class="address-wrap"><span class="lock">◈</span><input id="address" autocomplete="off" spellcheck="false" placeholder="Hledat nebo zadejte adresu"></form>
+      <button id="toggle-sidebar" class="jarvis-toggle" title="Otevřít Qwino (Ctrl+J)" aria-label="Otevřít Qwino"><img src="./assets/jarvis-icon-32.png" alt=""></button>
       <button id="bookmark-current" class="icon-button bookmark-current" title="Přidat záložku">☆</button>
       <button id="settings-quick" class="icon-button" title="Nastavení">⚙</button>
       <button id="update-indicator" class="icon-button update-indicator" title="Je dostupná aktualizace" hidden>↓</button>
-      <button id="download-indicator" class="download-indicator" title="Stahování" hidden><span class="download-ring"></span><span id="download-indicator-label">0%</span></button>
+      <button id="download-indicator" class="download-indicator" title="Stahování" hidden><span class="download-ring"></span><span class="download-symbol" aria-hidden="true">↓</span><span id="download-indicator-label">0%</span></button>
     </div>
     <nav id="bookmark-bar" class="bookmark-bar" aria-label="Záložky"></nav>
   </header>
 
-  <aside id="sidebar" class="sidebar" aria-label="Jarvis postranní panel">
-    <div class="sidebar-head"><div><div class="eyebrow" id="panel-eyebrow">JARVIS ASSISTANT</div><h1 id="panel-title">Webový asistent</h1></div><button id="close-sidebar" class="icon-button" title="Skrýt panel">×</button></div>
+  <aside id="sidebar" class="sidebar" aria-label="Qwino postranní panel">
+    <div class="sidebar-head"><div><div class="eyebrow" id="panel-eyebrow">QWINO ASSISTANT</div><h1 id="panel-title">Webový asistent</h1></div><button id="close-sidebar" class="icon-button" title="Skrýt panel">×</button></div>
     <div class="panel-nav" role="tablist">
       <button data-panel="chat" class="panel-tab active">✦ <span>Asistent</span></button>
       <button data-panel="bookmarks" class="panel-tab">☆ <span>Záložky</span></button>
@@ -40,6 +42,7 @@
   </aside>
 
   <div id="toast" class="toast" role="status"></div>
+  <script src="./jarvis-bus.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
